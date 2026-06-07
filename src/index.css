@@ -1,0 +1,86 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary: #ff7e5f;
+  --primary-light: #fff9f5;
+  --primary-dark: #feb47b;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: initial;
+}
+
+body {
+  background-color: var(--primary-light);
+  color: #1a1a1a;
+  overflow-x: hidden;
+  font-family: 'Inter', sans-serif;
+}
+
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/70 backdrop-blur-md border border-white/20 shadow-xl rounded-3xl;
+  }
+
+  .btn-primary {
+    @apply px-10 py-5 bg-[#ff7e5f] text-white rounded-full font-black uppercase tracking-widest transition-all duration-500 hover:scale-105 active:scale-95 shadow-xl hover:shadow-[#ff7e5f]/40 flex items-center justify-center gap-3;
+  }
+
+  .btn-secondary {
+    @apply px-10 py-5 bg-white text-[#ff7e5f] border-2 border-[#ff7e5f]/20 rounded-full font-black uppercase tracking-widest transition-all duration-500 hover:bg-[#ff7e5f]/5 hover:scale-105 active:scale-95 shadow-sm;
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-[#ff7e5f] to-[#feb47b];
+  }
+}
+
+/* GSAP Smooth Scroll Support */
+.lenis.lenis-smooth {
+  height: auto;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* Scroll Animations */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s ease-out;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
